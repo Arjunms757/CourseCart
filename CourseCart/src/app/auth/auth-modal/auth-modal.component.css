@@ -1,0 +1,200 @@
+/* BACKDROP */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  z-index: 9990;
+}
+
+/* MODAL DESIGN - CLEAN CARD */
+/* MODAL DESIGN - VIBRANT GLASS */
+.auth-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 420px;
+  padding: 2.5rem;
+
+  background: var(--bg-white);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-radius: var(--radius-md);
+  border: var(--glass-border);
+
+  box-shadow: 0 20px 60px rgba(99, 102, 241, 0.25);
+  /* Indigo Glow */
+
+  animation: popup 0.3s ease;
+
+  z-index: 9999;
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Header */
+.modal-header {
+  text-align: center;
+  margin-bottom: 1.4rem;
+}
+
+.modal-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-head);
+
+  /* Gradient Text */
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.modal-header p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+}
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.6rem;
+  gap: 0.8rem;
+}
+
+.auth-tabs button {
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  background: #e2e8f0;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.auth-tabs button.active {
+  background: var(--grad-secondary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+/* Auth Body */
+.auth-body {
+  margin-top: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.85rem;
+  background: rgba(255, 255, 255, 0.5);
+  /* Semi-transparent */
+  border-radius: 12px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.95rem;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: var(--primary-color);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  outline: none;
+}
+
+/* OTP Section */
+.otp-section {
+  margin-top: 1rem;
+}
+
+.otp-box input {
+  text-align: center;
+  font-size: 1.3rem;
+  letter-spacing: 8px;
+}
+
+/* Timer */
+.otp-timer {
+  text-align: center;
+  margin-top: 0.7rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.otp-timer .expired {
+  color: #ef4444;
+}
+
+/* Buttons */
+.primary-btn {
+  width: 100%;
+  padding: 0.85rem;
+  background: var(--grad-primary);
+  color: white;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  border: none;
+  margin-top: 0.6rem;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  filter: brightness(1.1);
+}
+
+.resend-btn {
+  width: 100%;
+  padding: 0.7rem;
+  background: #f1f5f9;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.7rem;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.resend-btn:hover {
+  background: #e2e8f0;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: #f1f5f9;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  background: #e2e8f0;
+}

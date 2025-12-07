@@ -1,0 +1,55 @@
+<footer class="footer-wrapper">
+  <!-- Top Footer Section -->
+  <div class="footer-content">
+    <!-- Column 1: Logo & About -->
+    <div class="footer-col">
+      <a routerLink="/" class="logo-footer">
+        <img src="/assets/logo_icon.png?v=2" alt="CourseCart" />
+        <span class="logo-text">CourseCart</span>
+      </a>
+      <p class="footer-desc">
+        Your trusted platform for high-quality online courses. Learn, grow and
+        upskill with modern, beginner-friendly tutorials.
+      </p>
+    </div>
+
+    <!-- Column 2: Quick Links -->
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+
+      <ul>
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/courses/available-courses">Courses</a></li>
+        <li><a (click)="navigateWithAuth('/courses/cart')" style="cursor: pointer">Cart</a></li>
+        <li>
+          <a (click)="navigateWithAuth('/courses/purchased-courses')" style="cursor: pointer">Purchased Courses</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Contact -->
+    <div class="footer-col">
+      <h3>Contact</h3>
+
+      <p>Email: support@coursecart.com</p>
+      <p>Phone: +91 98765 43210</p>
+      <p>Location: India</p>
+
+      <div class="social-row">
+        <img src="/assets/facebook.svg" />
+        <img src="/assets/instagram.svg" />
+      </div>
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- Bottom Bar -->
+  <div class="footer-bottom">
+    © {{ currentYear }} CourseCart. All Rights Reserved.
+  </div>
+
+</footer>
+
+<app-auth-modal *ngIf="showAuthModal" (closeModal)="closeLoginModal()">
+</app-auth-modal>

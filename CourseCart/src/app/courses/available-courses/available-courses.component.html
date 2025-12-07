@@ -1,0 +1,125 @@
+<div class="courses-page">
+  <!-- HEADER -->
+  <header class="courses-header">
+    <div class="header-top-row">
+      <div class="header-text">
+        <h1>Welcome to CourseCart Academy</h1>
+        <p>Expert-led courses to help you achieve your career goals.</p>
+      </div>
+
+      <div class="header-stats">
+        <div class="course-count-pill">
+          <span class="count">{{ filteredApiCourses.length }}</span>
+          <span class="label">
+            {{
+            filteredApiCourses.length === 1 ? "Course found" : "Courses found"
+            }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="search-filters">
+      <!-- Search Box -->
+      <div class="search-box">
+        <input type="text" placeholder="Search by title, tag, or technology..." [(ngModel)]="searchTerm" />
+        <span class="icon">🔍</span>
+      </div>
+
+      <!-- Filters -->
+      <div class="filter-controls">
+        <!-- Level Filter -->
+        <div class="filter-group level-filter-group">
+          <label>Level</label>
+          <div class="level-chips">
+            <button [class.active]="levelFilter === 'all'" (click)="levelFilter = 'all'">
+              All
+            </button>
+            <button *ngFor="let type of lstType" [class.active]="levelFilter === type.vchr_name"
+              (click)="levelFilter = type.vchr_name">
+              {{ type.vchr_name }}
+            </button>
+          </div>
+        </div>
+
+        <!-- Sort Filter -->
+        <div class="filter-group">
+          <label for="sortBy">Sort by</label>
+          <select id="sortBy" [(ngModel)]="sortBy">
+            <option value="popular">Most Popular</option>
+            <option value="priceLow">Price: Low to High</option>
+            <option value="priceHigh">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- COURSE GRID -->
+  <!-- ⏳ SPINNER -->
+  <div class="spinner-overlay max-screen" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <section class="course-grid" *ngIf="!isLoading && filteredApiCourses.length > 0">
+    <div class="course-item-container" *ngFor="let course of filteredApiCourses">
+      <div class="course-card">
+        <!-- Thumbnail -->
+        <img class="thumb" [src]="hostAddress + course.vchr_img">
+
+        <div class="card-body">
+          <div class="card-header-row">
+            <h2>{{ course.vchr_name }}</h2>
+          </div>
+
+          <p class="short-description">{{ course.txt_description }}</p>
+
+          <div class="meta-row">
+            <div class="meta-item">
+              <span>⏱</span> {{ course.int_hours }} hrs
+            </div>
+            <div class="meta-item">
+              <span>📚</span> {{ course.int_lessons }} lessons
+            </div>
+          </div>
+
+          <div class="course-meta-footer">
+            <div class="rating-row">⭐ 4.2 (236 reviews)</div>
+
+            <div class="card-footer-row">
+              <div class="price">₹{{ course.dbl_amount }}</div>
+
+              <button class="primary-btn" (click)="addToCart(course)">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags / Level -->
+        <div class="tags-container">
+          <span class="level-tag" [ngClass]="course.fk_type__vchr_name.toLowerCase()">
+            {{ course.fk_type__vchr_name }}
+          </span>
+
+          <div class="tags">
+            <span class="tag" *ngFor="let tag of course.json_details">
+              #{{ tag }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" *ngIf="filteredApiCourses.length === 0">
+    <img src="/assets/empty-search.svg" alt="No results found" class="empty-img" />
+    <h3>No matching courses found</h3>
+    <p>Try adjusting your filters or search term.</p>
+  </div>
+</div>
+
+
+<app-auth-modal *ngIf="showAuthModal" (closeModal)="closeLoginModal()">
+</app-auth-modal>

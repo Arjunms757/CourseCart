@@ -1,0 +1,15 @@
+asgiref
+certifi
+charset-normalizer==3.4.4
+Django
+djangorestframework
+djangorestframework_simplejwt
+idna
+psycopg2-binary
+PyJWT
+pytz
+requests
+sqlparse
+typing_extensions
+urllib3
+django-cors-headers

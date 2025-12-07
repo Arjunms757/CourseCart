@@ -1,0 +1,255 @@
+/* -----------------------------------------------------
+   PAGE BACKGROUND + GLOBAL LAYOUT
+------------------------------------------------------ */
+.cart-page {
+  padding: 3rem;
+  max-width: 1400px;
+  margin: auto;
+  font-family: var(--font-body);
+  background: var(--bg-body);
+}
+
+/* -----------------------------------------------------
+   PAGE HEADER
+------------------------------------------------------ */
+.page-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-head);
+
+  /* Gradient Text */
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-header p {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-top: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+/* -----------------------------------------------------
+   PAGE LAYOUT
+------------------------------------------------------ */
+.cart-wrapper {
+  display: flex;
+  gap: 2.4rem;
+}
+
+/* -----------------------------------------------------
+   LEFT SECTION — CART ITEMS
+------------------------------------------------------ */
+.cart-items-section {
+  flex: 2;
+}
+
+/* CART ITEM CARD */
+/* CART ITEM CARD - WHITE GLASS */
+.cart-item-card {
+  position: relative;
+  display: flex;
+  padding: 1.2rem;
+  gap: 1.4rem;
+  background: var(--bg-white);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radius-md);
+  border: var(--glass-border);
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1rem;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.cart-item-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.3);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Thumbnail Section */
+.thumb-area img {
+  width: 150px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* Item Details */
+.details-area {
+  flex: 1;
+}
+
+.details-area h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: var(--font-head);
+}
+
+.price-chip {
+  margin-top: 0.7rem;
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  color: white;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* -----------------------------------------------------
+   DELETE BUTTON — FIXED (NEVER HIDES)
+------------------------------------------------------ */
+.delete-btn {
+  position: absolute;
+  /* stays above card */
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+
+  width: 40px;
+  height: 40px;
+
+  border: none;
+  border-radius: 50%;
+
+  /* Background */
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border: 1px solid #fecaca;
+
+  /* Icon */
+  background-image: url("/assets/delete.svg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 22px;
+
+  cursor: pointer;
+
+  /* Glow + smoothness */
+  box-shadow: 0 4px 10px rgba(220, 38, 38, 0.18);
+  transition: 0.25s ease;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+  border-color: #f87171;
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3);
+}
+
+/* -----------------------------------------------------
+   RIGHT SECTION — SUMMARY PANEL
+------------------------------------------------------ */
+.summary-section {
+  flex: 1.2;
+  background: white;
+  padding: 1.8rem;
+  border-radius: 18px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 12px 28px rgba(0, 0, 40, 0.08);
+  height: fit-content;
+  position: sticky;
+  top: 80px;
+}
+
+.summary-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 1rem;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+  color: #374151;
+  font-size: 1rem;
+}
+
+.summary-row.total {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+
+/* User input form */
+.user-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1.4rem;
+}
+
+.user-form label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 0.3rem;
+}
+
+.user-form input {
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #f8fafc;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+/* Payment Button */
+.checkout-btn {
+  width: 100%;
+  padding: 1rem;
+  background: var(--grad-primary);
+  color: white;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.checkout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  filter: brightness(1.1);
+}
+
+/* -----------------------------------------------------
+   EMPTY CART
+------------------------------------------------------ */
+.empty-cart {
+  text-align: center;
+  padding: 3rem 1rem;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.empty-cart img {
+  width: 120px;
+  opacity: 0.8;
+}
+
+.empty-cart h2 {
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+/* -----------------------------------------------------
+   RESPONSIVE DESIGN
+------------------------------------------------------ */
+@media (max-width: 900px) {
+  .cart-wrapper {
+    flex-direction: column;
+  }
+}

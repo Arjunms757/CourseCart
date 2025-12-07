@@ -1,0 +1,64 @@
+<div class="cart-page">
+  <!-- Header -->
+  <div class="page-header">
+    <h1>Your Cart</h1>
+    <p>Review your selected courses before proceeding to payment.</p>
+  </div>
+
+  <div class="cart-wrapper">
+    <!-- LEFT : CART ITEMS -->
+    <div class="cart-items-section">
+      <!-- Empty Cart -->
+      <div class="empty-cart" *ngIf="lstData.length === 0">
+        <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" />
+        <h2>Your cart is empty</h2>
+        <p>Add courses to continue learning!</p>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="cart-item-card" *ngFor="let item of lstData">
+        <!-- Thumbnail -->
+        <div class="thumb-area">
+          <img [src]="hostAddress + item.fk_course__vchr_img" alt="course image" />
+        </div>
+
+        <!-- Details -->
+        <div class="details-area">
+          <h3>{{ item.fk_course__vchr_name }}</h3>
+          <div class="rating-row" style="margin: 5px 0px;">⭐ 4.2 (236 reviews)</div>
+          <span class="price-chip">₹{{ item.fk_course__dbl_amount }}</span>
+        </div>
+
+        <!-- Delete Button -->
+        <button class="delete-btn" (click)="removeItem(item.pk_bint_id)" aria-label="Remove item"></button>
+      </div>
+    </div>
+
+    <!-- RIGHT : SUMMARY -->
+    <div class="summary-section">
+      <h2>Order Summary</h2>
+
+
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span class="value">₹{{ intGrandTotal }}</span>
+      </div>
+
+      <hr />
+
+      <!-- User Details -->
+      <div class="user-form">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="userName" readonly placeholder="Enter your name" />
+
+        <label>Email Address</label>
+        <input type="email" [(ngModel)]="userEmail" readonly placeholder="you@example.com" />
+      </div>
+
+      <button class="checkout-btn" (click)="makePayment()">
+        Make Payment
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<svg width="260" height="200" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+
+  <!-- Soft background circle -->
+  <circle cx="250" cy="200" r="120" fill="#F3F4F6"></circle>
+
+  <!-- Group for floating books -->
+  <g>
+
+    <!-- Book 1 -->
+    <g>
+      <rect x="160" y="150" width="80" height="50" rx="6" fill="#3B82F6"></rect>
+      <rect x="170" y="160" width="60" height="5" rx="3" fill="#FFFFFF" opacity="0.9"></rect>
+      <rect x="170" y="175" width="60" height="5" rx="3" fill="#FFFFFF" opacity="0.9"></rect>
+
+      <!-- Float animation for book 1 -->
+      <animateTransform attributeName="transform" type="translate" values="0 -6; 0 6; 0 -6" dur="3s" repeatCount="indefinite"></animateTransform>
+    </g>
+
+    <!-- Book 2 -->
+    <g>
+      <rect x="260" y="190" width="70" height="45" rx="6" fill="#0EA5E9"></rect>
+      <rect x="270" y="200" width="50" height="5" rx="3" fill="#FFFFFF" opacity="0.9"></rect>
+      <rect x="270" y="215" width="50" height="5" rx="3" fill="#FFFFFF" opacity="0.9"></rect>
+
+      <!-- Float animation for book 2 -->
+      <animateTransform attributeName="transform" type="translate" values="0 5; 0 -5; 0 5" dur="2.6s" repeatCount="indefinite"></animateTransform>
+    </g>
+
+  </g>
+
+  <!-- Base text placeholders -->
+  <rect x="155" y="290" width="190" height="16" rx="8" fill="#D1D5DB"></rect>
+  <rect x="190" y="315" width="120" height="12" rx="6" fill="#D1D5DB"></rect>
+
+</svg>

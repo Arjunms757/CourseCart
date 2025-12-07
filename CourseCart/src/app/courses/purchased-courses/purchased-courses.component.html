@@ -1,0 +1,62 @@
+<div class="purchased-page">
+
+  <!-- ⏳ SPINNER -->
+  <div class="spinner-overlay max-screen" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- ⭐ EMPTY SECTION (Show only when list is empty) -->
+  <div *ngIf="!isLoading && lstData.length === 0" class="empty-purchased">
+    <img src="assets/empty-purchased-animated.svg" class="empty-img" />
+
+    <h2>No Courses Purchased Yet</h2>
+    <p>Your purchased courses will appear here once you enroll.</p>
+
+    <button routerLink="/courses/available-courses" class="browse-btn">
+      Browse Courses
+    </button>
+  </div>
+
+  <!-- ⭐ MAIN UI (Show only when list has courses) -->
+  <div *ngIf="!isLoading && lstData.length > 0">
+
+    <div class="header-section">
+      <h1>Your Purchased Courses</h1>
+      <p>Continue learning from the courses you’ve successfully enrolled in.</p>
+    </div>
+
+    <div class="courses-grid">
+      <div class="course-card" *ngFor="let course of lstData">
+
+        <div class="thumb">
+          <img [src]="hostAddress + course.fk_course__vchr_img" alt="course image" />
+        </div>
+
+        <div class="content">
+          <h2>{{ course.fk_course__vchr_name }}</h2>
+
+          <p class="desc">{{ course.fk_course__txt_description }}</p>
+
+          <div class="details-row">
+            <span class="level" [ngClass]="course.fk_course__fk_type__vchr_name.toLowerCase()">
+              {{ course.fk_course__fk_type__vchr_name }}
+            </span>
+
+            <span class="date">Purchased: {{ course.fk_purchase__dat_payment__date | date:'dd-MM-YYYY' }}</span>
+          </div>
+
+          <div class="progress-container">
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 30%"></div>
+            </div>
+            <span class="progress-label">30% Completed</span>
+          </div>
+
+          <button class="view-btn">Continue Learning →</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

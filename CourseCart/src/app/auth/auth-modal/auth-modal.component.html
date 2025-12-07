@@ -1,0 +1,86 @@
+<!-- BACKDROP -->
+<div class="backdrop" (click)="close()"></div>
+
+<!-- MODAL -->
+<div class="auth-modal" (click)="$event.stopPropagation()">
+  <!-- Header Section -->
+  <div class="modal-header">
+    <!-- LOGIN HEADER -->
+    <div *ngIf="authMode === 'login'" class="header-flex">
+      <img src="/assets/login.svg" class="header-icon" />
+      <h2>Welcome Back</h2>
+    </div>
+
+    <!-- REGISTER HEADER -->
+    <div *ngIf="authMode === 'register'" class="header-flex">
+      <img src="/assets/register.svg" class="header-icon" />
+      <h2>Create an Account</h2>
+    </div>
+
+    <p *ngIf="authMode === 'login'">Login using your registered email</p>
+    <p *ngIf="authMode === 'register'">Join our learning community</p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="auth-tabs">
+    <button [class.active]="authMode === 'login'" (click)="switchMode('login')">
+      Login
+    </button>
+    <button [class.active]="authMode === 'register'" (click)="switchMode('register')">
+      Register
+    </button>
+  </div>
+
+  <!-- LOGIN OTP SECTION -->
+  <div *ngIf="authMode === 'login'" class="auth-body">
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" [(ngModel)]="userName" placeholder="johndoe@example.com" [disabled]="otpSent" />
+    </div>
+
+    <button *ngIf="!otpSent" class="primary-btn" (click)="sendOTP()" [disabled]="otpSending">
+      <span>{{ otpSending ? 'Sending...' : 'Send OTP' }}</span>
+    </button>
+
+    <!-- OTP Section -->
+    <div *ngIf="otpSent" class="otp-section">
+      <div class="otp-box">
+        <label>Enter OTP</label>
+        <input type="text" maxlength="6" [(ngModel)]="intOtp" placeholder="● ● ● ● ● ●" />
+      </div>
+
+      <p class="otp-timer">
+        Time remaining:
+        <span [class.expired]="timer === 0">{{ timer }}s</span>
+      </p>
+
+      <button class="primary-btn" (click)="verifyOTP()" [disabled]="isVerifying">
+        <span>{{ isVerifying ? 'Verifying...' : 'Verify OTP' }}</span>
+      </button>
+
+      <button class="resend-btn" *ngIf="timer === 0" (click)="sendOTP()" [disabled]="otpSending">
+        {{ otpSending ? 'Sending...' : 'Resend OTP' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- REGISTER FORM -->
+  <div *ngIf="authMode === 'register'" class="auth-body">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" [(ngModel)]="strName" placeholder="John Doe" />
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" [(ngModel)]="strEmail" placeholder="you@example.com" />
+    </div>
+
+    <button class="primary-btn" (click)="registerData()" [disabled]="isRegistering">
+      {{ isRegistering ? 'Creating Account...' : 'Create Account' }}
+    </button>
+  </div>
+
+  <!-- Close button -->
+  <button class="close-btn" (click)="close()">✖</button>
+</div>

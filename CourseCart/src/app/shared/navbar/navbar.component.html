@@ -1,0 +1,49 @@
+<!-- Offer Bar -->
+<div class="top-offer-bar">🎓 Welcome to CourseCart Academy - Start Learning Today!</div>
+
+<nav class="main-navbar">
+  <div class="nav-left">
+    <a routerLink="/" class="logo">
+      <img src="/assets/logo_icon.png?v=2" alt="CourseCart" />
+      <span class="logo-text">CourseCart</span>
+    </a>
+  </div>
+
+  <ul class="nav-links">
+    <li style="margin-left: 30px">
+      <a routerLink="/courses/available-courses" routerLinkActive="active">Courses</a>
+    </li>
+    <li style="margin-left: 15px">
+      <a (click)="navigateWithAuth('/courses/purchased-courses')" style="cursor: pointer">Purchased Course</a>
+    </li>
+  </ul>
+
+  <div class="nav-right">
+    <!-- CART ICON -->
+    <button class="cart-icon-btn" (click)="navigateWithAuth('/courses/cart')">
+      <span class="wishlist-text">Cart</span>
+      <img src="/assets/cart-icon.svg" alt="Cart" />
+      <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+    </button>
+
+    <!-- LOGIN BUTTON -->
+    <button *ngIf="!blnUser" class="login-btn" (click)="openLoginModal()">
+      Login
+    </button>
+
+    <!-- LOGGED IN VIEW -->
+    <div *ngIf="blnUser" class="profile-area" (click)="toggleDropdown()">
+      <img src="../../../assets/user-avatar.svg" class="profile-avatar" />
+      <span class="profile-name">{{ username }}</span>
+
+      <div class="dropdown" *ngIf="showDropdown">
+        <a routerLink="/courses/purchased-courses">My Courses</a>
+        <a (click)="logout()">Logout</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- LOGIN MODAL -->
+<app-auth-modal *ngIf="showAuthModal" (closeModal)="closeLoginModal()">
+</app-auth-modal>
